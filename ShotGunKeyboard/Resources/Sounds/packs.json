@@ -1,0 +1,323 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "shotgun",
+      "name": "Shotgun",
+      "symbol": "scope",
+      "blurb": "Every keystroke is a 12-gauge.",
+      "sounds": [
+        {
+          "id": "shotgun.shotgun_blast",
+          "name": "Shotgun 1 \u00b7 Blast",
+          "file": "shotgun/shotgun_blast.wav",
+          "duration": 0.2212,
+          "gain": 0.5886
+        },
+        {
+          "id": "shotgun.shotgun_short",
+          "name": "Shotgun 2 \u00b7 Short",
+          "file": "shotgun/shotgun_short.wav",
+          "duration": 0.1884,
+          "gain": 0.6932
+        },
+        {
+          "id": "shotgun.shotgun_distant",
+          "name": "Shotgun 3 \u00b7 Distant",
+          "file": "shotgun/shotgun_distant.wav",
+          "duration": 0.2699,
+          "gain": 0.6436
+        },
+        {
+          "id": "shotgun.shotgun_pump",
+          "name": "Shotgun 4 \u00b7 Pump",
+          "file": "shotgun/shotgun_pump.wav",
+          "duration": 0.1621,
+          "gain": 1.1
+        }
+      ]
+    },
+    {
+      "id": "mechanical",
+      "name": "Mechanical Keyboard",
+      "symbol": "keyboard",
+      "blurb": "Clicky switches, no desk space required.",
+      "sounds": [
+        {
+          "id": "mechanical.switch_blue",
+          "name": "Switch 1 \u00b7 Clicky Blue",
+          "file": "mechanical/switch_blue.wav",
+          "duration": 0.0374,
+          "gain": 0.9386
+        },
+        {
+          "id": "mechanical.switch_brown",
+          "name": "Switch 2 \u00b7 Tactile Brown",
+          "file": "mechanical/switch_brown.wav",
+          "duration": 0.0384,
+          "gain": 0.8875
+        },
+        {
+          "id": "mechanical.switch_red",
+          "name": "Switch 3 \u00b7 Linear Red",
+          "file": "mechanical/switch_red.wav",
+          "duration": 0.0378,
+          "gain": 0.8346
+        },
+        {
+          "id": "mechanical.switch_thock",
+          "name": "Switch 4 \u00b7 Deep Thock",
+          "file": "mechanical/switch_thock.wav",
+          "duration": 0.0399,
+          "gain": 0.7892
+        }
+      ]
+    },
+    {
+      "id": "typewriter",
+      "name": "Typewriter",
+      "symbol": "text.alignleft",
+      "blurb": "Mid-century newsroom energy.",
+      "sounds": [
+        {
+          "id": "typewriter.typewriter_1",
+          "name": "Typewriter 1",
+          "file": "typewriter/typewriter_1.wav",
+          "duration": 0.051,
+          "gain": 0.9299
+        },
+        {
+          "id": "typewriter.typewriter_2",
+          "name": "Typewriter 2 \u00b7 Heavy",
+          "file": "typewriter/typewriter_2.wav",
+          "duration": 0.0497,
+          "gain": 1.0112
+        },
+        {
+          "id": "typewriter.typewriter_3",
+          "name": "Typewriter 3 \u00b7 Bright",
+          "file": "typewriter/typewriter_3.wav",
+          "duration": 0.0503,
+          "gain": 0.9832
+        }
+      ]
+    },
+    {
+      "id": "pistol",
+      "name": "Pistol",
+      "symbol": "target",
+      "blurb": "Sharper and faster than the shotgun.",
+      "sounds": [
+        {
+          "id": "pistol.pistol_9mm",
+          "name": "Pistol 1 \u00b7 9mm",
+          "file": "pistol/pistol_9mm.wav",
+          "duration": 0.183,
+          "gain": 0.7263
+        },
+        {
+          "id": "pistol.pistol_revolver",
+          "name": "Pistol 2 \u00b7 Revolver",
+          "file": "pistol/pistol_revolver.wav",
+          "duration": 0.208,
+          "gain": 0.6219
+        },
+        {
+          "id": "pistol.pistol_suppressed",
+          "name": "Pistol 3 \u00b7 Suppressed",
+          "file": "pistol/pistol_suppressed.wav",
+          "duration": 0.0352,
+          "gain": 0.9574
+        }
+      ]
+    },
+    {
+      "id": "laser",
+      "name": "Laser",
+      "symbol": "bolt.horizontal",
+      "blurb": "Pew pew, all day long.",
+      "sounds": [
+        {
+          "id": "laser.laser_zap",
+          "name": "Laser 1 \u00b7 Zap",
+          "file": "laser/laser_zap.wav",
+          "duration": 0.0754,
+          "gain": 0.8874
+        },
+        {
+          "id": "laser.laser_pulse",
+          "name": "Laser 2 \u00b7 Pulse",
+          "file": "laser/laser_pulse.wav",
+          "duration": 0.115,
+          "gain": 0.9957
+        },
+        {
+          "id": "laser.laser_charge",
+          "name": "Laser 3 \u00b7 Charge",
+          "file": "laser/laser_charge.wav",
+          "duration": 0.0999,
+          "gain": 0.7233
+        }
+      ]
+    },
+    {
+      "id": "scifi",
+      "name": "Sci-Fi",
+      "symbol": "sparkles",
+      "blurb": "Console blips from a friendlier future.",
+      "sounds": [
+        {
+          "id": "scifi.scifi_blip",
+          "name": "Sci-Fi 1 \u00b7 Blip",
+          "file": "scifi/scifi_blip.wav",
+          "duration": 0.0417,
+          "gain": 1.0008
+        },
+        {
+          "id": "scifi.scifi_comm",
+          "name": "Sci-Fi 2 \u00b7 Comm",
+          "file": "scifi/scifi_comm.wav",
+          "duration": 0.085,
+          "gain": 0.6019
+        },
+        {
+          "id": "scifi.scifi_warp",
+          "name": "Sci-Fi 3 \u00b7 Warp",
+          "file": "scifi/scifi_warp.wav",
+          "duration": 0.0849,
+          "gain": 0.8313
+        }
+      ]
+    },
+    {
+      "id": "drum",
+      "name": "Drum Kit",
+      "symbol": "metronome",
+      "blurb": "Type a beat. Random mode strongly advised.",
+      "sounds": [
+        {
+          "id": "drum.drum_kick",
+          "name": "Kick",
+          "file": "drum/drum_kick.wav",
+          "duration": 0.1265,
+          "gain": 0.6019
+        },
+        {
+          "id": "drum.drum_snare",
+          "name": "Snare",
+          "file": "drum/drum_snare.wav",
+          "duration": 0.0693,
+          "gain": 0.944
+        },
+        {
+          "id": "drum.drum_hat",
+          "name": "Hi-Hat",
+          "file": "drum/drum_hat.wav",
+          "duration": 0.0128,
+          "gain": 1.5242
+        },
+        {
+          "id": "drum.drum_tom",
+          "name": "Tom",
+          "file": "drum/drum_tom.wav",
+          "duration": 0.1178,
+          "gain": 0.657
+        }
+      ]
+    },
+    {
+      "id": "bubble",
+      "name": "Bubble Pop",
+      "symbol": "bubble.left",
+      "blurb": "Soft, round and weirdly satisfying.",
+      "sounds": [
+        {
+          "id": "bubble.bubble_pop",
+          "name": "Pop 1",
+          "file": "bubble/bubble_pop.wav",
+          "duration": 0.0254,
+          "gain": 1.0577
+        },
+        {
+          "id": "bubble.bubble_deep",
+          "name": "Pop 2 \u00b7 Deep",
+          "file": "bubble/bubble_deep.wav",
+          "duration": 0.0341,
+          "gain": 0.9871
+        },
+        {
+          "id": "bubble.bubble_tiny",
+          "name": "Pop 3 \u00b7 Tiny",
+          "file": "bubble/bubble_tiny.wav",
+          "duration": 0.0152,
+          "gain": 1.134
+        }
+      ]
+    },
+    {
+      "id": "click",
+      "name": "Click",
+      "symbol": "cursorarrow.click",
+      "blurb": "Understated. The one you can use in a meeting.",
+      "sounds": [
+        {
+          "id": "click.click_soft",
+          "name": "Click 1 \u00b7 Soft",
+          "file": "click/click_soft.wav",
+          "duration": 0.0141,
+          "gain": 1.4054
+        },
+        {
+          "id": "click.click_crisp",
+          "name": "Click 2 \u00b7 Crisp",
+          "file": "click/click_crisp.wav",
+          "duration": 0.0055,
+          "gain": 1.6186
+        },
+        {
+          "id": "click.click_tick",
+          "name": "Click 3 \u00b7 Tick",
+          "file": "click/click_tick.wav",
+          "duration": 0.0059,
+          "gain": 2.4483
+        }
+      ]
+    },
+    {
+      "id": "arcade",
+      "name": "Arcade",
+      "symbol": "gamecontroller",
+      "blurb": "8-bit chiptune for your inbox.",
+      "sounds": [
+        {
+          "id": "arcade.arcade_coin",
+          "name": "Coin",
+          "file": "arcade/arcade_coin.wav",
+          "duration": 0.2,
+          "gain": 0.6651
+        },
+        {
+          "id": "arcade.arcade_jump",
+          "name": "Jump",
+          "file": "arcade/arcade_jump.wav",
+          "duration": 0.13,
+          "gain": 0.705
+        },
+        {
+          "id": "arcade.arcade_blip",
+          "name": "Blip",
+          "file": "arcade/arcade_blip.wav",
+          "duration": 0.073,
+          "gain": 0.7689
+        },
+        {
+          "id": "arcade.arcade_powerup",
+          "name": "Power-Up",
+          "file": "arcade/arcade_powerup.wav",
+          "duration": 0.205,
+          "gain": 0.6993
+        }
+      ]
+    }
+  ]
+}

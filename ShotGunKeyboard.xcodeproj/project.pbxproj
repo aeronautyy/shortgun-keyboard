@@ -1,0 +1,386 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B591570A52DC76BB0A759677 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA750758EE7A1E6452E9803A /* AppDelegate.swift */; };
+		BF9865A3F28DD7A9394D33D6 /* ShotGunKeyboardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EDE0267E9ABD6CC43E6AB30 /* ShotGunKeyboardApp.swift */; };
+		04DBA22723A019AAE8D7B928 /* AppController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F69A6EF7C95AEB5420452BF4 /* AppController.swift */; };
+		5BD1EC37B2537025A42CF04E /* KeyboardMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419957D4BCD149AADCFBC9B1 /* KeyboardMonitor.swift */; };
+		8736184FEEE5EE049931CB7E /* LaunchAtLogin.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2B870CDBF3C1689A8F1B80 /* LaunchAtLogin.swift */; };
+		8B838D5FBE23854149DD98D2 /* Permissions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 971A550D7E441229E42E0F4B /* Permissions.swift */; };
+		6825AEF0FF090AE8C313E8A7 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F876D8774CDA49048C96147 /* Preferences.swift */; };
+		F881DEF73EED24D2CD280562 /* SoundCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D1E701EF84ADC3772834575 /* SoundCatalog.swift */; };
+		DA7181CAFEE6DFF259CCB25B /* SoundEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52AFF1EF276BF42155D3F076 /* SoundEngine.swift */; };
+		ED29CA122A2C85AF7A225E73 /* SoundImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842457B948E1A71744E8FF5F /* SoundImporter.swift */; };
+		03F31FE0C6054CDE3E631A3E /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC063AD770C66280DBFCE499 /* AboutView.swift */; };
+		53556F57E414C9B91B4A1D75 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F2A5590A1B1FAB431BE6D63 /* DesignSystem.swift */; };
+		17AB5069BCAF942BF1057009 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5276F70870636542481B3A78 /* LibraryView.swift */; };
+		72EBDED164E7406BBC7C5FFF /* MainWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCB93C5167F825CDE6F64A0D /* MainWindowView.swift */; };
+		AF9127B309C5F22F5BC00C7B /* MenuBarPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69980FDB6B1A9C4C1A0809D /* MenuBarPanel.swift */; };
+		6DBF384B520E903334213B45 /* PermissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EB18A3E8B48F1BD41F19D55 /* PermissionsView.swift */; };
+		80DE78C98633E4308875367E /* PrivacyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A49EB6EBF723255AB6698219 /* PrivacyView.swift */; };
+		D1612CE5F25AB0C9C1B51B3A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 424BC9EC2AAD5FA12395D653 /* SettingsView.swift */; };
+		025D6806578238301665FC20 /* WindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0C449FB0415E7717E0170C /* WindowManager.swift */; };
+		B3101A4BEE75792989CE1494 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6BB190E73F0854AEF1AF9A74 /* Assets.xcassets */; };
+		47690424654F25F26EA1112F /* Sounds in Resources */ = {isa = PBXBuildFile; fileRef = 8476FAB537E443813DC8571C /* Sounds */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F5BF48AA40CAD7891EB709FC /* ShotGun Keyboard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ShotGun Keyboard.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA750758EE7A1E6452E9803A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		2EDE0267E9ABD6CC43E6AB30 /* ShotGunKeyboardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShotGunKeyboardApp.swift; sourceTree = "<group>"; };
+		F69A6EF7C95AEB5420452BF4 /* AppController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppController.swift; sourceTree = "<group>"; };
+		419957D4BCD149AADCFBC9B1 /* KeyboardMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardMonitor.swift; sourceTree = "<group>"; };
+		DE2B870CDBF3C1689A8F1B80 /* LaunchAtLogin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLogin.swift; sourceTree = "<group>"; };
+		971A550D7E441229E42E0F4B /* Permissions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Permissions.swift; sourceTree = "<group>"; };
+		8F876D8774CDA49048C96147 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		5D1E701EF84ADC3772834575 /* SoundCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundCatalog.swift; sourceTree = "<group>"; };
+		52AFF1EF276BF42155D3F076 /* SoundEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundEngine.swift; sourceTree = "<group>"; };
+		842457B948E1A71744E8FF5F /* SoundImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundImporter.swift; sourceTree = "<group>"; };
+		DC063AD770C66280DBFCE499 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		6F2A5590A1B1FAB431BE6D63 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		5276F70870636542481B3A78 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		BCB93C5167F825CDE6F64A0D /* MainWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowView.swift; sourceTree = "<group>"; };
+		C69980FDB6B1A9C4C1A0809D /* MenuBarPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPanel.swift; sourceTree = "<group>"; };
+		9EB18A3E8B48F1BD41F19D55 /* PermissionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsView.swift; sourceTree = "<group>"; };
+		A49EB6EBF723255AB6698219 /* PrivacyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyView.swift; sourceTree = "<group>"; };
+		424BC9EC2AAD5FA12395D653 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		1B0C449FB0415E7717E0170C /* WindowManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowManager.swift; sourceTree = "<group>"; };
+		6BB190E73F0854AEF1AF9A74 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8476FAB537E443813DC8571C /* Sounds */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Sounds; sourceTree = "<group>"; };
+		B15A13ACECE86FF5B996CE6C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9BB7B6A8B9F832598CFC262B /* ShotGunKeyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShotGunKeyboard.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		518DA81DB9B99529C0C0AEBE = {
+			isa = PBXGroup;
+			children = (
+				82CF2A43A7100F086D7FCFDD /* ShotGunKeyboard */,
+				547D009064F7C3F13BEF3460 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		547D009064F7C3F13BEF3460 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F5BF48AA40CAD7891EB709FC /* ShotGun Keyboard.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		82CF2A43A7100F086D7FCFDD /* ShotGunKeyboard */ = {
+			isa = PBXGroup;
+			children = (
+				D1D0524B025E57AFFF263442 /* App */,
+				35D315DEBBF45F223B169A61 /* Core */,
+				E45F76C2D80FAD483876517A /* Audio */,
+				C71E237AED0167A15E00637D /* UI */,
+				AAE953452CCD6DDD91445CEA /* Resources */,
+				B15A13ACECE86FF5B996CE6C /* Info.plist */,
+				9BB7B6A8B9F832598CFC262B /* ShotGunKeyboard.entitlements */,
+			);
+			path = ShotGunKeyboard;
+			sourceTree = "<group>";
+		};
+		D1D0524B025E57AFFF263442 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BA750758EE7A1E6452E9803A /* AppDelegate.swift */,
+				2EDE0267E9ABD6CC43E6AB30 /* ShotGunKeyboardApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		35D315DEBBF45F223B169A61 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				F69A6EF7C95AEB5420452BF4 /* AppController.swift */,
+				419957D4BCD149AADCFBC9B1 /* KeyboardMonitor.swift */,
+				DE2B870CDBF3C1689A8F1B80 /* LaunchAtLogin.swift */,
+				971A550D7E441229E42E0F4B /* Permissions.swift */,
+				8F876D8774CDA49048C96147 /* Preferences.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		E45F76C2D80FAD483876517A /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				5D1E701EF84ADC3772834575 /* SoundCatalog.swift */,
+				52AFF1EF276BF42155D3F076 /* SoundEngine.swift */,
+				842457B948E1A71744E8FF5F /* SoundImporter.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		C71E237AED0167A15E00637D /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				DC063AD770C66280DBFCE499 /* AboutView.swift */,
+				6F2A5590A1B1FAB431BE6D63 /* DesignSystem.swift */,
+				5276F70870636542481B3A78 /* LibraryView.swift */,
+				BCB93C5167F825CDE6F64A0D /* MainWindowView.swift */,
+				C69980FDB6B1A9C4C1A0809D /* MenuBarPanel.swift */,
+				9EB18A3E8B48F1BD41F19D55 /* PermissionsView.swift */,
+				A49EB6EBF723255AB6698219 /* PrivacyView.swift */,
+				424BC9EC2AAD5FA12395D653 /* SettingsView.swift */,
+				1B0C449FB0415E7717E0170C /* WindowManager.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		AAE953452CCD6DDD91445CEA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				6BB190E73F0854AEF1AF9A74 /* Assets.xcassets */,
+				8476FAB537E443813DC8571C /* Sounds */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42AEFBAE01D2DFD981F7DA7D /* ShotGunKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2F62AAE534BA46EC59716F3;
+			buildPhases = (
+				7A70D71C385290AF96BF1031 /* Sources */,
+				424153ED3CD079DB4DB459AF /* Frameworks */,
+				285BB1C1430063331E9F5DD0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShotGunKeyboard;
+			productName = ShotGunKeyboard;
+			productReference = F5BF48AA40CAD7891EB709FC /* ShotGun Keyboard.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					42AEFBAE01D2DFD981F7DA7D = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 7EF2517A8FE63F4681EC5EEA;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			productRefGroup = 547D009064F7C3F13BEF3460 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42AEFBAE01D2DFD981F7DA7D /* ShotGunKeyboard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		285BB1C1430063331E9F5DD0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B3101A4BEE75792989CE1494 /* Assets.xcassets in Resources */,
+				47690424654F25F26EA1112F /* Sounds in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7A70D71C385290AF96BF1031 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B591570A52DC76BB0A759677 /* AppDelegate.swift in Sources */,
+				BF9865A3F28DD7A9394D33D6 /* ShotGunKeyboardApp.swift in Sources */,
+				04DBA22723A019AAE8D7B928 /* AppController.swift in Sources */,
+				5BD1EC37B2537025A42CF04E /* KeyboardMonitor.swift in Sources */,
+				8736184FEEE5EE049931CB7E /* LaunchAtLogin.swift in Sources */,
+				8B838D5FBE23854149DD98D2 /* Permissions.swift in Sources */,
+				6825AEF0FF090AE8C313E8A7 /* Preferences.swift in Sources */,
+				F881DEF73EED24D2CD280562 /* SoundCatalog.swift in Sources */,
+				DA7181CAFEE6DFF259CCB25B /* SoundEngine.swift in Sources */,
+				ED29CA122A2C85AF7A225E73 /* SoundImporter.swift in Sources */,
+				03F31FE0C6054CDE3E631A3E /* AboutView.swift in Sources */,
+				53556F57E414C9B91B4A1D75 /* DesignSystem.swift in Sources */,
+				17AB5069BCAF942BF1057009 /* LibraryView.swift in Sources */,
+				72EBDED164E7406BBC7C5FFF /* MainWindowView.swift in Sources */,
+				AF9127B309C5F22F5BC00C7B /* MenuBarPanel.swift in Sources */,
+				6DBF384B520E903334213B45 /* PermissionsView.swift in Sources */,
+				80DE78C98633E4308875367E /* PrivacyView.swift in Sources */,
+				D1612CE5F25AB0C9C1B51B3A /* SettingsView.swift in Sources */,
+				025D6806578238301665FC20 /* WindowManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		424153ED3CD079DB4DB459AF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		C19BB360D63F1BA9F02BAB59 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		88A29AB70C762FCDF6D9A1D3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		331C5106741EE8E14B752D88 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ShotGunKeyboard/ShotGunKeyboard.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development: m.adeelahsanawan@gmail.com (JH7QFNGPT3)";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "KJFJA639QB";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ShotGunKeyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.forzuna.ShotGunKeyboard;
+				PRODUCT_NAME = "ShotGun Keyboard";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		256639833029BCA847F093AE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ShotGunKeyboard/ShotGunKeyboard.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development: m.adeelahsanawan@gmail.com (JH7QFNGPT3)";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "KJFJA639QB";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ShotGunKeyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.forzuna.ShotGunKeyboard;
+				PRODUCT_NAME = "ShotGun Keyboard";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "ShotGunKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C19BB360D63F1BA9F02BAB59 /* Debug */,
+				88A29AB70C762FCDF6D9A1D3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2F62AAE534BA46EC59716F3 /* Build configuration list for PBXNativeTarget "ShotGunKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				331C5106741EE8E14B752D88 /* Debug */,
+				256639833029BCA847F093AE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
