@@ -16,17 +16,36 @@ jobs:
 
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      # Optional. Set these repository secrets to publish a Gatekeeper-approved
-      # build; without them the release is ad-hoc signed and users must
-      # right-click > Open the first time.
+      # An ad-hoc signed build is not merely inconvenient here: macOS identifies
+      # an app for TCC by its designated requirement, which for ad-hoc builds is
+      # a cdhash that changes every time. An Accessibility grant against one
+      # silently stops matching, so the app cannot observe the keyboard at all.
+      # Publishing such a build would hand every downloader a broken app, so
+      # this workflow refuses to release without a real certificate.
+      #
+      # To enable automated releases, set these repository secrets:
       #
       #   MACOS_CERTIFICATE           base64 of a Developer ID .p12
       #   MACOS_CERTIFICATE_PASSWORD  its password
       #   KEYCHAIN_PASSWORD           any throwaway string
+      #
+      # Until then, publish with:  ./Scripts/make_release.sh --notarize
+      - name: Check signing availability
+        id: signing
+        env:
+          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+        run: |
+          if [ -z "$MACOS_CERTIFICATE" ]; then
+            echo "::notice::No Developer ID secrets configured. Skipping automated release — build locally with ./Scripts/make_release.sh --notarize"
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Import signing certificate
-        if: ${{ env.MACOS_CERTIFICATE != '' }}
+        if: steps.signing.outputs.enabled == 'true'
         env:
           MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
           MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
@@ -44,9 +63,11 @@ jobs:
           python3 Tools/setup_signing.py
 
       - name: Build and package
+        if: steps.signing.outputs.enabled == 'true'
         run: ./Scripts/make_release.sh
 
       - name: Publish release
+        if: steps.signing.outputs.enabled == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
