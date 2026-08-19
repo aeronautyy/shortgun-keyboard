@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Permissions help
+    url: https://github.com/adeelahsaanawan/shortgun-keyboard#permissions
+    about: Sounds not playing? Start here — this covers almost every case.
+  - name: Author
+    url: https://aeronautyy.com
+    about: More projects by Adeel Ahsan.

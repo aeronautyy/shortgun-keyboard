@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build & Test
+    runs-on: macos-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          swift --version
+          xcodebuild -version
+          python3 --version
+
+      # Contributors add source files by editing the tree and re-running the
+      # generator. If they forget, the project would silently not build their
+      # file, so the committed project must match what the generator produces.
+      - name: Xcode project is up to date
+        run: |
+          python3 Tools/generate_xcodeproj.py
+          if ! git diff --quiet -- ShotGunKeyboard.xcodeproj; then
+            echo "::error::project.pbxproj is out of date. Run: python3 Tools/generate_xcodeproj.py"
+            git diff --stat -- ShotGunKeyboard.xcodeproj
+            exit 1
+          fi
+
+      # The sound assets must be reproducible from the generator, with no
+      # third-party audio ever entering the repository.
+      - name: Sound assets regenerate cleanly
+        run: |
+          python3 Tools/generate_sounds.py
+          count=$(find ShotGunKeyboard/Resources/Sounds -name '*.wav' | wc -l | tr -d ' ')
+          echo "Generated $count sounds"
+          test "$count" -eq 34
+
+      # No signing certificate on CI, so this exercises the ad-hoc fallback in
+      # Config/Signing.xcconfig — the same path a fresh clone takes.
+      - name: Build (Release)
+        run: |
+          xcodebuild \
+            -project ShotGunKeyboard.xcodeproj \
+            -scheme ShotGunKeyboard \
+            -configuration Release \
+            -derivedDataPath build/DerivedData \
+            build | xcbeautify || xcodebuild \
+            -project ShotGunKeyboard.xcodeproj \
+            -scheme ShotGunKeyboard \
+            -configuration Release \
+            -derivedDataPath build/DerivedData \
+            build
+
+      - name: Functional tests
+        run: ./Scripts/run_tests.sh
+
+      - name: App bundle is well formed
+        run: |
+          APP="build/DerivedData/Build/Products/Release/ShotGun Keyboard.app"
+          test -d "$APP"
+          test -f "$APP/Contents/Resources/Sounds/packs.json"
+          test "$(find "$APP/Contents/Resources/Sounds" -name '*.wav' | wc -l | tr -d ' ')" -eq 34
+          /usr/libexec/PlistBuddy -c "Print :LSUIElement" "$APP/Contents/Info.plist"
+          codesign --verify --deep --strict "$APP"
+          echo "Bundle OK"

@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest an idea, a sound pack, or an improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like?
+      description: Describe the idea and the problem it solves.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+      description: Optional.
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      description: >
+        This app deliberately never reads which key was pressed. Features that
+        would require reading key codes or characters cannot be accepted.
+      options:
+        - label: My suggestion does not require the app to know which key was pressed
+          required: true

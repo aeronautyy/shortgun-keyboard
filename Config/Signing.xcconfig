@@ -1,0 +1,23 @@
+//
+//  Signing.xcconfig
+//  ShotGun Keyboard
+//
+//  Committed defaults: ad-hoc signing, no team. These work for anyone who
+//  clones the repository, with no Apple account and no configuration.
+//
+//  Ad-hoc builds run fine locally, but macOS often refuses to honour an
+//  Accessibility grant for them — and this app cannot work without one. To
+//  build with your own certificate, run:
+//
+//      python3 Tools/setup_signing.py
+//
+//  That writes Signing.local.xcconfig, which is git-ignored and overrides the
+//  values below. Your certificate details therefore never enter the repository.
+//
+
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+PROVISIONING_PROFILE_SPECIFIER =
+
+#include? "Signing.local.xcconfig"

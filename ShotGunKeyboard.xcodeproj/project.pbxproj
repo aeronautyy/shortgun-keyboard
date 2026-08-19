@@ -55,6 +55,7 @@
 		8476FAB537E443813DC8571C /* Sounds */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Sounds; sourceTree = "<group>"; };
 		B15A13ACECE86FF5B996CE6C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		9BB7B6A8B9F832598CFC262B /* ShotGunKeyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShotGunKeyboard.entitlements; sourceTree = "<group>"; };
+		A91C3835C3324C5CE393988A /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Signing.xcconfig; path = Config/Signing.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -307,14 +308,12 @@
 		};
 		331C5106741EE8E14B752D88 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A91C3835C3324C5CE393988A /* Signing.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ShotGunKeyboard/ShotGunKeyboard.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Development: m.adeelahsanawan@gmail.com (JH7QFNGPT3)";
-				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "KJFJA639QB";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -327,21 +326,18 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.forzuna.ShotGunKeyboard;
 				PRODUCT_NAME = "ShotGun Keyboard";
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Debug;
 		};
 		256639833029BCA847F093AE /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A91C3835C3324C5CE393988A /* Signing.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ShotGunKeyboard/ShotGunKeyboard.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Development: m.adeelahsanawan@gmail.com (JH7QFNGPT3)";
-				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "KJFJA639QB";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -354,7 +350,6 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.forzuna.ShotGunKeyboard;
 				PRODUCT_NAME = "ShotGun Keyboard";
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Release;

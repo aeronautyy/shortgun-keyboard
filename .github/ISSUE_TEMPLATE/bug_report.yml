@@ -1,0 +1,65 @@
+name: Bug report
+description: Something is not working as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file this. If sounds are not playing at
+        all, please check the **Permissions** page in the app first — the
+        README's Permissions section covers the common causes.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the menu bar panel
+        2. Turn keyboard sounds on
+        3. Type in ...
+    validations:
+      required: true
+
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "e.g. 14.5 Sonoma"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: hardware
+    attributes:
+      label: Mac type
+      options: [Apple silicon, Intel]
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Shown on the About page.
+      placeholder: "e.g. 1.0 (1)"
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options: [Downloaded release, Built from source]
+
+  - type: input
+    id: output
+    attributes:
+      label: Audio output device
+      description: Relevant for latency reports — Bluetooth adds 100-200 ms of its own.
+      placeholder: "e.g. MacBook Pro Speakers, AirPods Pro"

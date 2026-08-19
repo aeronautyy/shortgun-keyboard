@@ -6,3 +6,4 @@ xcuserdata/
 __pycache__/
 *.pyc
 dist/
+Config/Signing.local.xcconfig

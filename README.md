@@ -255,20 +255,30 @@ Or from the command line:
 
 ### Code signing
 
-The Xcode project is generated with whatever signing certificate is installed on
-the machine, detected by `Tools/generate_xcodeproj.py`. **This matters:** macOS
-frequently refuses to honour an Accessibility grant for an ad-hoc signed app, and
-that is the one permission this app cannot work without.
-
-A free Apple ID signed into Xcode (*Settings › Accounts*) is enough — it issues
-an **Apple Development** certificate. After adding one, re-run:
+The project builds out of the box with ad-hoc signing, no Apple account needed.
+**But you should set up a certificate anyway:** macOS frequently refuses to
+honour an Accessibility grant for an ad-hoc signed app, and that is the one
+permission this app cannot work without.
 
 ```bash
-python3 Tools/generate_xcodeproj.py
+python3 Tools/setup_signing.py
 ```
 
-Without any certificate the project falls back to ad-hoc signing, and you should
-expect to fight the Accessibility toggle.
+This picks a certificate out of your keychain and writes
+`Config/Signing.local.xcconfig`, which is git-ignored — so no certificate details
+ever enter the repository. A free Apple ID added in Xcode (*Settings ›
+Accounts*) issues a suitable **Apple Development** certificate.
+
+### Running the tests
+
+```bash
+./Scripts/run_tests.sh
+```
+
+Eighteen headless checks covering audio decoding and level matching, pitch
+variant generation, custom-sound importing, trigger cost under rapid typing, and
+the keyboard event filtering rules. No audio is played and no keyboard events are
+ever posted to the system.
 
 ### Project layout
 
@@ -290,8 +300,11 @@ ShotGunKeyboard/
              SettingsView.swift · PermissionsView.swift · PrivacyView.swift
              AboutView.swift · DesignSystem.swift · WindowManager.swift
   Resources/ Sounds/ (10 packs + packs.json) · Assets.xcassets
-Tools/       generate_sounds.py · dsp.py · make_icon.swift · generate_xcodeproj.py
-Scripts/     build_app.sh · make_release.sh
+Config/      Signing.xcconfig             ad-hoc defaults; local overrides are git-ignored
+Tests/       FunctionalTests/main.swift   headless test suite
+Tools/       generate_sounds.py · dsp.py · make_icon.swift
+             generate_xcodeproj.py · setup_signing.py
+Scripts/     build_app.sh · make_release.sh · run_tests.sh
 ```
 
 `Tools/generate_xcodeproj.py` regenerates `project.pbxproj` from whatever is on
@@ -406,8 +419,22 @@ in the menu is not at zero — it is independent of system volume.
 
 ## Contributing
 
-Issues and pull requests are welcome. If you add a sound pack, generate it with
-`Tools/generate_sounds.py` so the assets stay reproducible and licence-free.
+Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for
+setup, conventions and how to add a sound pack.
+
+Two rules worth knowing before you start:
+
+- **Sounds are synthesised, not sampled.** New packs go in
+  `Tools/generate_sounds.py` so the assets stay reproducible and licence-free.
+- **The app must never read which key was pressed.** Features that would require
+  key codes cannot be accepted, however appealing — the privacy guarantee is
+  worth more than the feature.
+
+Every pull request runs the build and the full test suite on CI, and needs review
+from the repository owner before it can be merged.
+
+Found a security problem? Please follow [SECURITY.md](SECURITY.md) rather than
+opening a public issue.
 
 ## License
 

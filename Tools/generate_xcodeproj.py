@@ -13,8 +13,6 @@ Author: Adeel Ahsan — https://aeronautyy.com
 
 import hashlib
 import os
-import re
-import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECT_NAME = "ShotGunKeyboard"
@@ -25,57 +23,6 @@ MARKETING_VERSION = "1.0"
 BUILD_VERSION = "1"
 
 SOURCE_GROUPS = ["App", "Core", "Audio", "UI"]
-
-
-def detect_signing():
-    """Pick the best local code-signing identity.
-
-    This matters more than it looks: macOS frequently refuses to honour an
-    Accessibility grant for an ad-hoc signed app, which is exactly the
-    permission this app lives or dies by. A real certificate gives the bundle a
-    stable designated requirement (identifier + team), so the grant sticks and
-    survives rebuilds. Falls back to ad-hoc if nothing is installed.
-
-    Override with SGK_CODE_SIGN_IDENTITY / SGK_DEVELOPMENT_TEAM.
-    """
-    forced = os.environ.get("SGK_CODE_SIGN_IDENTITY")
-    if forced:
-        return forced, os.environ.get("SGK_DEVELOPMENT_TEAM", "")
-
-    try:
-        out = subprocess.run(["security", "find-identity", "-v", "-p", "codesigning"],
-                             capture_output=True, text=True, timeout=10).stdout
-    except Exception:
-        return "-", ""
-
-    # Developer ID is the most portable; Apple Development is fine locally.
-    # The *full* identity string is used rather than the generic name, because
-    # the generic "Apple Development" resolves to "Mac Development", which is a
-    # different certificate type and usually is not installed.
-    for prefix in ("Developer ID Application", "Apple Development", "Mac Developer"):
-        match = re.search(r'"(%s: [^"]*)"' % prefix, out)
-        if match:
-            return match.group(1), team_of(match.group(1))
-
-    return "-", ""
-
-
-def team_of(identity):
-    """Read the Team ID out of a certificate's subject.
-
-    It lives in the OU field. The identifier in parentheses at the end of the
-    certificate's common name looks like a Team ID but is not one — using it
-    makes Xcode reject the certificate as belonging to another team.
-    """
-    try:
-        pem = subprocess.run(["security", "find-certificate", "-c", identity, "-p"],
-                             capture_output=True, text=True, timeout=10).stdout
-        subject = subprocess.run(["openssl", "x509", "-noout", "-subject"],
-                                 input=pem, capture_output=True, text=True, timeout=10).stdout
-    except Exception:
-        return ""
-    match = re.search(r"OU\s*=\s*([A-Z0-9]+)", subject)
-    return match.group(1) if match else ""
 
 
 def oid(key):
@@ -115,6 +62,7 @@ def main():
     target_cfg_list = oid("cfglist:target")
     info_plist_id = oid("file:Info.plist")
     entitlements_id = oid("file:entitlements")
+    xcconfig_id = oid("file:Signing.xcconfig")
 
     lines = []
     add = lines.append
@@ -153,6 +101,9 @@ def main():
     add("\t\t%s /* %s.entitlements */ = {isa = PBXFileReference; "
         "lastKnownFileType = text.plist.entitlements; path = %s.entitlements; "
         "sourceTree = \"<group>\"; };" % (entitlements_id, PROJECT_NAME, PROJECT_NAME))
+    add("\t\t%s /* Signing.xcconfig */ = {isa = PBXFileReference; "
+        "lastKnownFileType = text.xcconfig; name = Signing.xcconfig; "
+        "path = Config/Signing.xcconfig; sourceTree = \"<group>\"; };" % xcconfig_id)
     add("/* End PBXFileReference section */")
 
     # ------------------------------------------------------------- PBXGroup
@@ -339,19 +290,13 @@ def main():
         ("VALIDATE_PRODUCT", "YES"),
     ]
 
-    identity, team = detect_signing()
-    print("Signing with: %s%s"
-          % (identity if identity != "-" else "ad-hoc (no certificate found)",
-             " [team %s]" % team if team else ""))
-
+    # Signing deliberately lives in Config/Signing.xcconfig rather than here,
+    # so no contributor's certificate is ever committed. See Tools/setup_signing.py.
     target_common = [
         ("ASSETCATALOG_COMPILER_APPICON_NAME", "AppIcon"),
         ("CODE_SIGN_ENTITLEMENTS", "%s/%s.entitlements" % (PROJECT_NAME, PROJECT_NAME)),
-        ("CODE_SIGN_IDENTITY", '"%s"' % identity),
-        ("CODE_SIGN_STYLE", "Manual"),
         ("COMBINE_HIDPI_IMAGES", "YES"),
         ("CURRENT_PROJECT_VERSION", BUILD_VERSION),
-        ("DEVELOPMENT_TEAM", '"%s"' % team),
         ("ENABLE_APP_SANDBOX", "NO"),
         ("ENABLE_HARDENED_RUNTIME", "YES"),
         ("ENABLE_PREVIEWS", "YES"),
@@ -361,7 +306,6 @@ def main():
         ("MARKETING_VERSION", MARKETING_VERSION),
         ("PRODUCT_BUNDLE_IDENTIFIER", BUNDLE_ID),
         ("PRODUCT_NAME", "\"%s\"" % PRODUCT_NAME),
-        ("PROVISIONING_PROFILE_SPECIFIER", "\"\""),
         ("SWIFT_EMIT_LOC_STRINGS", "YES"),
     ]
 
@@ -387,6 +331,7 @@ def main():
     for name, cfg_key in [("Debug", "cfg:target:debug"), ("Release", "cfg:target:release")]:
         add("\t\t%s /* %s */ = {" % (oid(cfg_key), name))
         add("\t\t\tisa = XCBuildConfiguration;")
+        add("\t\t\tbaseConfigurationReference = %s /* Signing.xcconfig */;" % xcconfig_id)
         add("\t\t\tbuildSettings = {")
         lines.extend(settings_block(target_common))
         add("\t\t\t};")
