@@ -71,8 +71,10 @@ if [ -n "$DEVID" ]; then
 else
   echo "==> No Developer ID certificate found."
   echo "    Packaging with the build's existing signature:"
-  codesign -dvv "$APP" 2>&1 | grep -E '^Authority=' | head -1 | sed 's/^/    /'
-  codesign -dvv "$APP" 2>&1 | grep -E '^Signature=' | sed 's/^/    /'
+  # Note the trailing `|| true`: a certificate-signed app prints
+  # "Signature size=NNNN" rather than "Signature=adhoc", so an unmatched grep
+  # must not abort the script under `set -e`.
+  codesign -dvv "$APP" 2>&1 | grep -E '^(Authority|Signature)' | head -2 | sed 's/^/    /' || true
   echo "    Downloads will be blocked by Gatekeeper until the user right-clicks > Open."
   NOTARIZE=false
 fi
