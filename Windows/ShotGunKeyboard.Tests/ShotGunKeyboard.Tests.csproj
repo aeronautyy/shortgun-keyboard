@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Targets plain net8.0, not net8.0-windows, so the platform-agnostic half of
+    the app can be exercised on any machine — including the Mac this was
+    largely written on. Only files free of Windows Forms, NAudio and P/Invoke
+    are linked in; the rest has to be verified by running the app on Windows.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ShotGunKeyboard.Tests</AssemblyName>
+    <RootNamespace>ShotGunKeyboard.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ShotGunKeyboard.Windows\Core\AppSettings.cs" Link="AppSettings.cs" />
+    <Compile Include="..\ShotGunKeyboard.Windows\Audio\Dsp.cs" Link="Dsp.cs" />
+    <Compile Include="..\ShotGunKeyboard.Windows\Audio\SoundCatalog.cs" Link="SoundCatalog.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\ShotGunKeyboard\Resources\Sounds\**\*.wav">
+      <LogicalName>Sounds/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\..\ShotGunKeyboard\Resources\Sounds\packs.json">
+      <LogicalName>Sounds/packs.json</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

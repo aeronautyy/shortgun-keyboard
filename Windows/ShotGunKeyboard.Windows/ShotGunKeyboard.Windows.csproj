@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+
+    <!-- Lets the project cross-compile from macOS or Linux. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+
+    <AssemblyName>ShotGunKeyboard</AssemblyName>
+    <RootNamespace>ShotGunKeyboard</RootNamespace>
+    <Product>ShotGun Keyboard</Product>
+    <AssemblyTitle>ShotGun Keyboard</AssemblyTitle>
+    <Company>Adeel Ahsan</Company>
+    <Copyright>Copyright © Adeel Ahsan</Copyright>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>1.0</InformationalVersion>
+
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- Publishing: one self-contained executable with no prerequisites.
+         The runtime identifier defaults to win-x64 so the project builds the
+         same way on a Mac or a Linux box as it does on Windows; override with
+         -r win-arm64 for ARM machines. -->
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+  <!--
+    The sound library is shared with the macOS app rather than duplicated, so
+    both platforms ship byte-identical audio from one source of truth. The files
+    are embedded rather than copied so the published app stays a single file.
+
+    LogicalName keeps the on-disk layout in the resource name, which is what
+    packs.json refers to.
+  -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\ShotGunKeyboard\Resources\Sounds\**\*.wav">
+      <LogicalName>Sounds/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\..\ShotGunKeyboard\Resources\Sounds\packs.json">
+      <LogicalName>Sounds/packs.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\app.ico">
+      <LogicalName>app.ico</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

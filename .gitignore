@@ -7,3 +7,9 @@ __pycache__/
 *.pyc
 dist/
 Config/Signing.local.xcconfig
+
+# .NET
+bin/
+obj/
+publish/
+*.user

@@ -4,12 +4,13 @@
 
 # ShotGun Keyboard
 
-**Give every keystroke a sound effect — anywhere in macOS.**
+**Give every keystroke a sound effect — on macOS and Windows.**
 
-A native menu bar utility that plays a sound the instant you press a key, in
-every application, without ever getting in the way of your typing.
+A native menu bar / tray utility that plays a sound the instant you press a key,
+in every application, without ever getting in the way of your typing.
 
-[![Platform](https://img.shields.io/badge/platform-macOS%2013%2B-black)](https://www.apple.com/macos/)
+[![macOS](https://img.shields.io/badge/macOS-13%2B-black)](https://www.apple.com/macos/)
+[![Windows](https://img.shields.io/badge/Windows-10%2B-0078D4)](https://www.microsoft.com/windows)
 [![Swift](https://img.shields.io/badge/Swift-5-orange)](https://swift.org)
 [![Universal](https://img.shields.io/badge/binary-Apple%20silicon%20%2B%20Intel-blue)]()
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -18,7 +19,7 @@ every application, without ever getting in the way of your typing.
 
 ---
 
-Type in Safari, VS Code, Terminal, Notes, Messages or Finder — every key press
+Type in Safari, VS Code, Terminal, Notes, Explorer or Finder — every key press
 fires the sound you picked. Choose a shotgun blast, a mechanical switch, a
 typewriter, a laser, an arcade coin, or import your own audio.
 
@@ -35,9 +36,13 @@ typewriter, a laser, an arcade coin, or import your own audio.
 
 ## Install
 
-Download the latest `ShotGun-Keyboard-*.dmg` from
-[Releases](https://github.com/adeelahsaanawan/shortgun-keyboard/releases), open
-it, and drag **ShotGun Keyboard** to your Applications folder.
+Grab the build for your platform from
+[Releases](https://github.com/adeelahsaanawan/shortgun-keyboard/releases).
+
+### macOS
+
+Open `ShotGun-Keyboard-*.dmg` and drag **ShotGun Keyboard** to your Applications
+folder.
 
 On first launch the app asks for **Accessibility** access — it cannot detect key
 presses without it. The built-in setup page walks you through granting it and
@@ -49,8 +54,25 @@ switches itself on the moment you tick the box.
 > Applications, choose **Open**, then **Open** again. You only need to do this
 > once.
 
-**Requirements:** macOS 13 Ventura or later. Universal binary — runs natively on
-Apple silicon and Intel.
+**Requirements:** macOS 13 Ventura or later. Universal binary — Apple silicon
+and Intel.
+
+### Windows
+
+Unzip `ShotGun-Keyboard-*-windows-x64.zip` and run `ShotGunKeyboard.exe`. There
+is nothing to install: the whole app, sound library included, is that one file.
+Put it wherever you like and turn on **Start with Windows** from the tray menu.
+
+No permission prompt is needed — Windows lets an ordinary program observe the
+keyboard, which is precisely why the [privacy section](#privacy) below matters.
+
+> [!NOTE]
+> SmartScreen will show *"Windows protected your PC"* the first time, because
+> the executable is not signed with a code-signing certificate. Click **More
+> info** → **Run anyway**.
+
+**Requirements:** Windows 10 (1607) or later, 64-bit. No .NET install needed —
+the runtime is bundled.
 
 ---
 
@@ -166,10 +188,31 @@ launched process the access granted while an older one was running. There is a
 - Turning keyboard sounds off removes the tap entirely — the app then receives
   nothing at all.
 
-The entire keyboard-facing surface is one short file:
-[`ShotGunKeyboard/Core/KeyboardMonitor.swift`](ShotGunKeyboard/Core/KeyboardMonitor.swift).
-It is about eighty lines and worth reading — the privacy claim above is meant to
-be verified, not taken on trust.
+### Where the two platforms differ
+
+macOS gives the event tap an auto-repeat flag, so the Mac build can filter held
+keys **without ever looking at the key code**. Windows provides no such flag.
+The Windows build therefore does read the virtual-key code, and uses it for
+exactly two decisions before discarding it:
+
+1. whether that same key is already held down, to suppress auto-repeat;
+2. whether it is a modifier, to honour the "sound for modifier keys" setting.
+
+All that survives a keystroke is one bit saying the key is currently held — the
+same thing any program can read at any time from `GetAsyncKeyState`, with no
+permission at all. No ordering is kept, no characters are produced, nothing is
+written to disk and nothing is transmitted.
+
+This is the one place the two versions are not identical, and it is written down
+here rather than glossed over.
+
+### Read it yourself
+
+The entire keyboard-facing surface is one short file per platform, kept small on
+purpose so the claim can be checked rather than trusted:
+
+- macOS — [`ShotGunKeyboard/Core/KeyboardMonitor.swift`](ShotGunKeyboard/Core/KeyboardMonitor.swift)
+- Windows — [`Windows/ShotGunKeyboard.Windows/Core/KeyboardHook.cs`](Windows/ShotGunKeyboard.Windows/Core/KeyboardHook.cs)
 
 ---
 
@@ -211,6 +254,22 @@ format conversion anywhere on the hot path.
 An `AVAudioEngineConfigurationChange` observer rebuilds the graph when the output
 device changes — headphones plugged in, display disconnected, sample-rate switch.
 
+### The Windows build
+
+Same architecture, native to the platform. A passive `WH_KEYBOARD_LL` hook that
+always forwards every keystroke, and an NAudio `MixingSampleProvider` fed by
+buffers decoded once at load. The hook callback only pushes onto a queue —
+anything slow in a low-level hook delays typing for the whole machine — and a
+dedicated worker thread does the mixing.
+
+Output prefers **WASAPI shared mode** for low latency and falls back to
+**WaveOut** on devices that refuse it. The sound library is compiled into the
+executable as an embedded resource, which is why the app is a single file with
+nothing to install.
+
+Both platforms play byte-identical audio: the WAV files are generated once by
+`Tools/generate_sounds.py` and shared by both projects, rather than duplicated.
+
 ---
 
 ## Performance
@@ -244,14 +303,33 @@ costs essentially nothing.
 ```bash
 git clone https://github.com/adeelahsaanawan/shortgun-keyboard.git
 cd shortgun-keyboard
-open ShotGunKeyboard.xcodeproj      # then press ⌘R
 ```
 
-Or from the command line:
+### macOS
 
 ```bash
-./Scripts/build_app.sh --install --run
+open ShotGunKeyboard.xcodeproj      # then press ⌘R
+./Scripts/build_app.sh --install --run   # or from the command line
 ```
+
+### Windows
+
+Needs the [.NET 8 SDK](https://dotnet.microsoft.com/download). The project
+cross-compiles, so this works from macOS and Linux too:
+
+```bash
+./Scripts/build_windows.sh          # runs the tests, publishes, zips into dist/
+```
+
+or directly:
+
+```bash
+dotnet run  --project Windows/ShotGunKeyboard.Tests -c Release
+dotnet publish Windows/ShotGunKeyboard.Windows -c Release -r win-x64 -o publish
+```
+
+The result is one self-contained `ShotGunKeyboard.exe` with the .NET runtime,
+the sound library and the icon all inside it.
 
 ### Code signing
 
@@ -272,13 +350,20 @@ Accounts*) issues a suitable **Apple Development** certificate.
 ### Running the tests
 
 ```bash
-./Scripts/run_tests.sh
+./Scripts/run_tests.sh                              # macOS  — 18 checks
+dotnet run --project Windows/ShotGunKeyboard.Tests  # Windows — 28 checks
 ```
 
-Eighteen headless checks covering audio decoding and level matching, pitch
-variant generation, custom-sound importing, trigger cost under rapid typing, and
-the keyboard event filtering rules. No audio is played and no keyboard events are
-ever posted to the system.
+The macOS suite covers audio decoding and level matching, pitch variant
+generation, custom-sound importing, trigger cost under rapid typing, and the
+keyboard event filtering rules.
+
+The Windows suite targets plain `net8.0` rather than `net8.0-windows`, so the
+platform-agnostic half — the catalogue, settings persistence, gain matching and
+resampling — can be exercised from any machine, including a Mac. CI runs it on a
+Windows runner as well, then launches the published app and checks it survives.
+
+Neither suite plays audio, and neither posts a keyboard event to the system.
 
 ### Project layout
 
@@ -300,11 +385,25 @@ ShotGunKeyboard/
              SettingsView.swift · PermissionsView.swift · PrivacyView.swift
              AboutView.swift · DesignSystem.swift · WindowManager.swift
   Resources/ Sounds/ (10 packs + packs.json) · Assets.xcassets
+Windows/
+  ShotGunKeyboard.Windows/
+    Program.cs                       entry point, single instance, crash reporting
+    Core/      KeyboardHook.cs       the low-level hook — read this for privacy
+               AppController.cs      wires settings, hook and audio together
+               AppSettings.cs        JSON settings in %APPDATA%
+               LaunchAtLogin.cs      per-user Run key
+    Audio/     SoundEngine.cs        NAudio mixer, worker thread, buffer cache
+               SoundCatalog.cs       packs read from embedded resources
+               CachedSound.cs        decoded buffers and pitch variants
+               Dsp.cs                gain, resampling, level matching
+               SoundImporter.cs      import, decode and level-match user audio
+    UI/        TrayContext.cs · PanelForm.cs · MainWindow.cs · Theme.cs
+  ShotGunKeyboard.Tests/             shared-logic suite, runs on any OS
 Config/      Signing.xcconfig             ad-hoc defaults; local overrides are git-ignored
-Tests/       FunctionalTests/main.swift   headless test suite
-Tools/       generate_sounds.py · dsp.py · make_icon.swift
+Tests/       FunctionalTests/main.swift   headless macOS test suite
+Tools/       generate_sounds.py · dsp.py · make_icon.swift · make_ico.py
              generate_xcodeproj.py · setup_signing.py
-Scripts/     build_app.sh · make_release.sh · run_tests.sh
+Scripts/     build_app.sh · make_release.sh · run_tests.sh · build_windows.sh
 ```
 
 `Tools/generate_xcodeproj.py` regenerates `project.pbxproj` from whatever is on

@@ -76,3 +76,74 @@ jobs:
           /usr/libexec/PlistBuddy -c "Print :LSUIElement" "$APP/Contents/Info.plist"
           codesign --verify --deep --strict "$APP"
           echo "Bundle OK"
+
+  windows:
+    name: Windows Build & Smoke Test
+    runs-on: windows-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Shared-logic tests
+        run: dotnet run --project Windows/ShotGunKeyboard.Tests -c Release
+
+      - name: Build
+        run: dotnet build Windows/ShotGunKeyboard.Windows -c Release -warnaserror
+
+      - name: Publish single file
+        run: dotnet publish Windows/ShotGunKeyboard.Windows -c Release -r win-x64 -o publish
+
+      # The real payoff of running on Windows: actually launch the thing.
+      # A tray app that crashes on startup looks identical to one that simply
+      # did not appear, so this checks it survives, installs its keyboard hook
+      # and writes no crash log. The runner has no audio device, which also
+      # exercises the "no output available" fallback path.
+      - name: Smoke test — does it start and stay up?
+        shell: pwsh
+        run: |
+          $crashLog = Join-Path $env:APPDATA "ShotGun Keyboard\crash.log"
+          if (Test-Path $crashLog) { Remove-Item $crashLog -Force }
+
+          $proc = Start-Process -FilePath "publish\ShotGunKeyboard.exe" -PassThru
+          Start-Sleep -Seconds 20
+
+          if ($proc.HasExited) {
+            Write-Host "::error::The app exited on its own with code $($proc.ExitCode)"
+            if (Test-Path $crashLog) { Get-Content $crashLog | Write-Host }
+            exit 1
+          }
+
+          if (Test-Path $crashLog) {
+            Write-Host "::error::The app wrote a crash log:"
+            Get-Content $crashLog | Write-Host
+            Stop-Process -Id $proc.Id -Force
+            exit 1
+          }
+
+          # It should have written its settings file by now, which proves the
+          # controller got all the way through bootstrap.
+          $settings = Join-Path $env:APPDATA "ShotGun Keyboard\settings.json"
+          if (-not (Test-Path $settings)) {
+            Write-Host "::error::No settings file was written — bootstrap did not complete"
+            Stop-Process -Id $proc.Id -Force
+            exit 1
+          }
+          Write-Host "Settings written:"
+          Get-Content $settings | Write-Host
+
+          Stop-Process -Id $proc.Id -Force
+          Write-Host "App ran for 20 seconds without crashing."
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: shotgun-keyboard-windows
+          path: publish/ShotGunKeyboard.exe
+          retention-days: 14
