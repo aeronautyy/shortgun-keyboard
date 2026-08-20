@@ -37,7 +37,7 @@ typewriter, a laser, an arcade coin, or import your own audio.
 ## Install
 
 Grab the build for your platform from
-[Releases](https://github.com/adeelahsaanawan/shortgun-keyboard/releases).
+[Releases](https://github.com/aeronautyy/shortgun-keyboard/releases).
 
 ### macOS
 
@@ -301,7 +301,7 @@ costs essentially nothing.
 ## Building from source
 
 ```bash
-git clone https://github.com/adeelahsaanawan/shortgun-keyboard.git
+git clone https://github.com/aeronautyy/shortgun-keyboard.git
 cd shortgun-keyboard
 ```
 

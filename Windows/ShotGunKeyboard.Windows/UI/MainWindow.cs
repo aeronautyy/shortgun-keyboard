@@ -446,7 +446,7 @@ public sealed class MainWindow : Form
         });
 
         stack.Controls.Add(MakeLink("View the source on GitHub",
-            "https://github.com/adeelahsaanawan/shortgun-keyboard"));
+            "https://github.com/aeronautyy/shortgun-keyboard"));
         stack.Controls.Add(MakeLink("Made by Adeel Ahsan — aeronautyy.com",
             "https://aeronautyy.com"));
 

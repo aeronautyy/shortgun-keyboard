@@ -6,7 +6,7 @@ welcome.
 ## Getting set up
 
 ```bash
-git clone https://github.com/adeelahsaanawan/shortgun-keyboard.git
+git clone https://github.com/aeronautyy/shortgun-keyboard.git
 cd shortgun-keyboard
 python3 Tools/setup_signing.py     # optional but strongly recommended
 open ShotGunKeyboard.xcodeproj

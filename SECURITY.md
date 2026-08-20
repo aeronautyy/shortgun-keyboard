@@ -4,7 +4,7 @@
 
 Please **do not open a public issue.** Use GitHub's private reporting instead:
 
-**[Report a vulnerability](https://github.com/adeelahsaanawan/shortgun-keyboard/security/advisories/new)**
+**[Report a vulnerability](https://github.com/aeronautyy/shortgun-keyboard/security/advisories/new)**
 
 You can expect an initial response within a few days. Please include the macOS
 version, the app version, and the steps needed to reproduce the problem.
