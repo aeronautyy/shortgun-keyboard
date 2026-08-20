@@ -103,13 +103,15 @@ public sealed class PanelForm : Form
 
     private void BuildBody()
     {
-        var y = 90;
+        // Reserve the warning row even when it is hidden. Without that space an
+        // unavailable audio device puts the warning directly on top of "Sound pack".
+        var y = 126;
 
         _audioWarning.Font = Theme.Small;
         _audioWarning.ForeColor = Color.FromArgb(0xC2, 0x5E, 0x00);
         _audioWarning.AutoSize = false;
         _audioWarning.Size = new Size(324, 32);
-        _audioWarning.Location = new Point(18, y);
+        _audioWarning.Location = new Point(18, 90);
         _audioWarning.Visible = false;
         Controls.Add(_audioWarning);
 

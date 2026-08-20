@@ -59,9 +59,10 @@ and Intel.
 
 ### Windows
 
-Unzip `ShotGun-Keyboard-*-windows-x64.zip` and run `ShotGunKeyboard.exe`. There
-is nothing to install: the whole app, sound library included, is that one file.
-Put it wherever you like and turn on **Start with Windows** from the tray menu.
+Download and run `ShotGun-Keyboard-*-Setup.exe` from
+[Releases](https://github.com/aeronautyy/shortgun-keyboard/releases). It
+installs ShotGun Keyboard for the current user, adds a Start-menu entry and an
+uninstaller, and needs no .NET download.
 
 No permission prompt is needed — Windows lets an ordinary program observe the
 keyboard, which is precisely why the [privacy section](#privacy) below matters.
@@ -330,6 +331,15 @@ dotnet publish Windows/ShotGunKeyboard.Windows -c Release -r win-x64 -o publish
 
 The result is one self-contained `ShotGunKeyboard.exe` with the .NET runtime,
 the sound library and the icon all inside it.
+
+To create the Windows installer on Windows, install Inno Setup and run:
+
+```powershell
+winget install JRSoftware.InnoSetup
+.\Scripts\build_windows_installer.ps1
+```
+
+This writes `dist/ShotGun-Keyboard-<version>-Setup.exe`.
 
 ### Code signing
 

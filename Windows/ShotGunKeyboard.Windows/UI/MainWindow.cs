@@ -115,12 +115,15 @@ public sealed class MainWindow : Form
         _soundList.Columns.Add("", 120);
         _soundList.SelectedIndexChanged += (_, _) => UpdateLibraryButtons();
         _soundList.DoubleClick += (_, _) => UseSelectedSound();
+        _soundList.Resize += (_, _) => SizeSoundColumns();
 
         var buttons = new FlowLayoutPanel
         {
             Dock = DockStyle.Bottom,
-            Height = 52,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
             FlowDirection = FlowDirection.LeftToRight,
+            WrapContents = true,
             Padding = new Padding(0, 12, 0, 0),
         };
 
@@ -230,6 +233,18 @@ public sealed class MainWindow : Form
         _deleteButton.Enabled = sound is { IsCustom: true };
     }
 
+    private void SizeSoundColumns()
+    {
+        if (_soundList.Columns.Count < 3) return;
+
+        var available = Math.Max(0, _soundList.ClientSize.Width - 6);
+        const int lengthWidth = 82;
+        const int statusWidth = 82;
+        _soundList.Columns[1].Width = lengthWidth;
+        _soundList.Columns[2].Width = statusWidth;
+        _soundList.Columns[0].Width = Math.Max(120, available - lengthWidth - statusWidth);
+    }
+
     // ----------------------------------------------------------- settings
 
     private CheckBox _enabledBox = new();
@@ -243,31 +258,38 @@ public sealed class MainWindow : Form
 
     private TabPage BuildSettingsTab()
     {
-        var page = new TabPage("Settings") { BackColor = Theme.Background, Padding = new Padding(24, 20, 24, 20) };
-        var y = 8;
+        var page = new TabPage("Settings") { BackColor = Theme.Background };
+        var content = new FlowLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            AutoScroll = true,
+            FlowDirection = FlowDirection.TopDown,
+            WrapContents = false,
+            Padding = new Padding(24, 20, 24, 20),
+        };
+        page.Controls.Add(content);
 
-        _enabledBox = AddCheck(page, "Keyboard sounds",
-            "Play a sound on every key press, in every application.", ref y,
+        _enabledBox = AddCheck(content, "Keyboard sounds",
+            "Play a sound on every key press, in every application.",
             v => { _controller.SetEnabled(v); RefreshAll(); });
 
-        page.Controls.Add(new Label
+        var volume = new Panel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Width = 640 };
+        var volumeTitle = new Label
         {
             Text = "Volume", Font = Theme.Title, ForeColor = Theme.TextPrimary,
-            AutoSize = true, Location = new Point(0, y + 6),
-        });
+            AutoSize = true, Location = new Point(0, 6),
+        };
         _volumeLabel = new Label
         {
             Font = Theme.Body, ForeColor = Theme.TextSecondary, AutoSize = false,
             Size = new Size(50, 20), TextAlign = ContentAlignment.MiddleRight,
-            Location = new Point(400, y + 6),
+            Location = new Point(410, 6),
         };
-        page.Controls.Add(_volumeLabel);
-        y += 28;
 
         _volumeBar = new TrackBar
         {
             Minimum = 0, Maximum = 100, TickStyle = TickStyle.None,
-            Location = new Point(-4, y), Size = new Size(460, 36),
+            Location = new Point(-4, 28), Size = new Size(470, 36),
         };
         _volumeBar.Scroll += (_, _) =>
         {
@@ -276,35 +298,34 @@ public sealed class MainWindow : Form
             _volumeLabel.Text = _volumeBar.Value + "%";
         };
         _volumeBar.MouseUp += (_, _) => { if (!_updating) _controller.PreviewCurrent(); };
-        page.Controls.Add(_volumeBar);
-        y += 46;
 
-        page.Controls.Add(new Label
+        var volumeHint = new Label
         {
             Text = "This volume is separate from the Windows volume mixer and affects keyboard sounds only.",
             Font = Theme.Small, ForeColor = Theme.TextSecondary,
-            AutoSize = false, Size = new Size(620, 20), Location = new Point(0, y),
-        });
-        y += 34;
+            AutoSize = true, MaximumSize = new Size(620, 0), Location = new Point(0, 68),
+        };
+        volume.Controls.AddRange(new Control[] { volumeTitle, _volumeLabel, _volumeBar, volumeHint });
+        content.Controls.Add(volume);
 
-        _randomBox = AddCheck(page, "Random mode",
-            "Choose a different sound from the active pack on every key press.", ref y,
+        _randomBox = AddCheck(content, "Random mode",
+            "Choose a different sound from the active pack on every key press.",
             v => { _controller.SetRandomMode(v); RefreshAll(); });
 
-        _pitchBox = AddCheck(page, "Subtle pitch variation",
-            "Slightly detunes each hit so fast typing doesn't sound like a loop.", ref y,
+        _pitchBox = AddCheck(content, "Subtle pitch variation",
+            "Slightly detunes each hit so fast typing doesn't sound like a loop.",
             v => _controller.SetPitchVariation(v));
 
-        _modifierBox = AddCheck(page, "Sound for modifier keys",
-            "Shift, Control, Alt, Windows, Caps Lock.", ref y,
+        _modifierBox = AddCheck(content, "Sound for modifier keys",
+            "Shift, Control, Alt, Windows, Caps Lock.",
             v => _controller.SetPlayForModifiers(v));
 
-        _repeatBox = AddCheck(page, "Sound while a key repeats",
-            "Off by default — holding a key would otherwise machine-gun.", ref y,
+        _repeatBox = AddCheck(content, "Sound while a key repeats",
+            "Off by default — holding a key would otherwise machine-gun.",
             v => _controller.SetPlayOnKeyRepeat(v));
 
-        _startupBox = AddCheck(page, "Start with Windows",
-            "Launches ShotGun Keyboard automatically when you sign in.", ref y,
+        _startupBox = AddCheck(content, "Start with Windows",
+            "Launches ShotGun Keyboard automatically when you sign in.",
             v =>
             {
                 if (!_controller.SetLaunchAtLogin(v))
@@ -312,7 +333,7 @@ public sealed class MainWindow : Form
                         "ShotGun Keyboard", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             });
 
-        var reset = new Button { Text = "Restore defaults", Size = new Size(150, 32), Location = new Point(0, y + 10) };
+        var reset = new Button { Text = "Restore defaults", Size = new Size(150, 32), Margin = new Padding(0, 10, 0, 0) };
         Theme.StyleSecondary(reset);
         reset.Click += (_, _) =>
         {
@@ -322,29 +343,36 @@ public sealed class MainWindow : Form
             _controller.ResetSettings();
             RefreshAll();
         };
-        page.Controls.Add(reset);
+        content.Controls.Add(reset);
 
         return page;
     }
 
-    private CheckBox AddCheck(Control parent, string title, string description,
-                              ref int y, Action<bool> onChange)
+    private CheckBox AddCheck(FlowLayoutPanel parent, string title, string description,
+                              Action<bool> onChange)
     {
+        var row = new Panel
+        {
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            Width = 640,
+            Margin = new Padding(0, 0, 0, 12),
+        };
         var box = new CheckBox
         {
-            Text = title, Font = Theme.Title, ForeColor = Theme.TextPrimary,
-            AutoSize = true, Location = new Point(0, y), Cursor = Cursors.Hand,
+            Text = title, Font = Theme.Title, ForeColor = Theme.TextPrimary, AutoSize = true,
+            Location = Point.Empty, Cursor = Cursors.Hand,
         };
         box.CheckedChanged += (_, _) => { if (!_updating) onChange(box.Checked); };
-        parent.Controls.Add(box);
 
-        parent.Controls.Add(new Label
+        var hint = new Label
         {
             Text = description, Font = Theme.Small, ForeColor = Theme.TextSecondary,
-            AutoSize = false, Size = new Size(620, 18), Location = new Point(20, y + 20),
-        });
+            AutoSize = true, MaximumSize = new Size(620, 0), Location = new Point(20, 22),
+        };
+        row.Controls.AddRange(new Control[] { box, hint });
+        parent.Controls.Add(row);
 
-        y += 48;
         return box;
     }
 
@@ -552,6 +580,7 @@ public sealed class MainWindow : Form
             _soundList.Items.Add(row);
         }
         _soundList.EndUpdate();
+        SizeSoundColumns();
 
         UpdateLibraryButtons();
     }
