@@ -14,7 +14,7 @@ namespace ShotGunKeyboard;
 
 internal static class Program
 {
-    public const string VersionString = "1.0.1";
+    public const string VersionString = "1.0.2";
 
     private static Mutex? _singleInstance;
     private static AppController? _controller;

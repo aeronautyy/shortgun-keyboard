@@ -61,8 +61,9 @@ and Intel.
 
 Download and run `ShotGun-Keyboard-*-Setup.exe` from
 [Releases](https://github.com/aeronautyy/shortgun-keyboard/releases). It
-installs ShotGun Keyboard for the current user, adds a Start-menu entry and an
-uninstaller, and needs no .NET download.
+installs ShotGun Keyboard for the current user, adds Start-menu shortcuts for
+the app and its uninstaller, and registers it in **Settings → Apps → Installed
+apps**. It needs no .NET download.
 
 No permission prompt is needed — Windows lets an ordinary program observe the
 keyboard, which is precisely why the [privacy section](#privacy) below matters.
